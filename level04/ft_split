@@ -1,0 +1,78 @@
+#include <stdlib.h>
+
+int ft_isspace(char c)
+{
+    return((c == ' ' || (c >= 9 && c <= 13)));
+}
+
+int words_count(char *str)
+{
+    int i;
+    int countwords;
+    i =0;
+    countwords = 0;
+    while(str[i])
+    {
+        while (ft_isspace(str[i]))
+            i++;
+        if(str[i])
+            countwords++;
+        while(!ft_isspace(str[i]) && str[i])
+            i++;
+    }
+    return(countwords);
+}
+
+int word_len(char *str)
+{
+    int i;
+    i = 0;
+    while(str[i] && !ft_isspace(str[i]))
+        i++;
+}
+
+char *copy_word(char *word)
+{
+    char *cpy_word;
+    int len;
+    int i;
+
+    len = word_len(word);
+    cpy_word = (char) malloc (sizeof(char) * (len+1));
+    if(!cpy_word)
+        return(NULL);
+    i = 0;
+    while (i<len)
+    {
+        cpy_word[i] = word[i];
+        i++;
+    }
+    cpy_word[i] = '\0';
+    return(cpy_word);
+}
+
+char    **ft_split(char *str)
+{
+    char **result;
+    int i;
+    int j;
+
+    result = (char **) malloc(sizeof(char *) * (words_count(str[i])+1));
+    if(!result)
+        return (NULL);
+    i = 0;
+    j = 0;
+    while(str[i] && ft_isspace(str[i]))
+        i++;
+    if(str[i])
+    {
+        result[j] = copy_word(&str[i]);
+        if(!result[j])
+            return (NULL);
+        j++;
+        while (!ft_isspace(str[i]) && str[i])
+            i++;
+    }
+    result[j] = NULL;
+    return(result);
+}
